@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            width: 220px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h2 {
+            margin: 10px 0 5px;
+        }
+
+        .card p {
+            margin: 3px 0;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Food Gallery</h1>
+    <div class="container" id="foodContainer"></div>
+
+    <script>
+        let foodDatabase = [
+            { id: 1, name: "Pizza", cuisine: "Italian", Origin: "Italy", Vegetarian: false },
+            { id: 2, name: "Malatang", cuisine: "Chinese", Origin: "China", Vegetarian: false },
+            { id: 3, name: "Pad Thai", cuisine: "Thai", Origin: "Thailand", Vegetarian: false },
+            { id: 4, name: "Burger", cuisine: "American", Origin: "USA", Vegetarian: false },
+            { id: 5, name: "Sushi", cuisine: "Japanese", Origin: "Japan", Vegetarian: false },
+            { id: 6, name: "Medovik", cuisine: "Russian", Origin: "Russia", Vegetarian: false }
+        ];
+
+        const container = document.getElementById('foodContainer');
+        foodDatabase.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const img = document.createElement('img');
+            img.src = `https://source.unsplash.com/200x200/?${item.name}`;
+            img.alt = item.name;
+
+            const name = document.createElement('h2');
+            name.textContent = item.name;
+
+            const cuisine = document.createElement('p');
+            cuisine.textContent = `Cuisine: ${item.cuisine}`;
+
+            const origin = document.createElement('p');
+            origin.textContent = `Origin: ${item.Origin}`;
+
+            const veg = document.createElement('p');
+            veg.textContent = `Vegetarian: ${item.Vegetarian}`;
+
+            card.append(img, name, cuisine, origin, veg);
+            container.appendChild(card);
+        });
+    </script>
+</body>
+
+</html>
